@@ -10,146 +10,172 @@
   --navy:#16365c; --navy2:#0f2a49; --yellow:#ffd94d; --pink:#e91e7f; --red:#e53935;
   --blue:#1565c0; --bg:#fdf6ec; --card:#fff; --ink:#263238; --muted:#6b7a8d;
   --green:#2e9e5b; --line:#e3d9c8;
-  --dock-h:162px;
   --safe:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-html{scroll-padding-bottom:calc(var(--dock-h) + var(--safe) + 96px)}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:#d7e3ef;color:var(--ink)}
 button{font-family:inherit;cursor:pointer;border:none;border-radius:12px;min-height:44px;padding:9px 16px;font-size:16px;font-weight:700}
-button:disabled{opacity:.4;cursor:default}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
-/* 直式欄位：桌面也置中成一欄，像直式閱讀 */
-.app{width:min(980px,96vw);margin:0 auto;min-height:100dvh;background:var(--bg);box-shadow:0 0 36px rgba(22,54,92,.22);display:flex;flex-direction:column;padding-bottom:calc(var(--dock-h) + var(--safe) + 22px)}
+/* 直式寬欄：一整個畫面就是一堂課，標題／教材／字幕／控制同時看得到 */
+.app{width:min(980px,100%);margin:0 auto;height:100dvh;background:var(--bg);box-shadow:0 0 36px rgba(22,54,92,.22);display:flex;flex-direction:column}
 
-/* 上方：標題＋星星＋橫向課程地圖 */
-.side{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;border-radius:0 0 22px 22px}
-.side .head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;padding:24px 26px 6px}
-.head-text{flex:1 1 300px;min-width:0}
-.side .head .kicker{font-size:13px;letter-spacing:2px;color:#9fc3ea}
-.side .head h1{font-size:clamp(23px,4.2vw,33px);margin:4px 0 3px;line-height:1.35}
-.side .head h1 .nowrap{white-space:nowrap}
-.side .head .sub{font-size:15px;color:#c8dcf2}
-.stars{flex:0 1 250px;min-width:200px;background:rgba(255,255,255,.12);border-radius:12px;padding:12px 16px;font-size:15.5px}
-.stars .bar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:6px;overflow:hidden}
+/* 上方：簡潔標題＋單元列 */
+.side{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;border-radius:0 0 20px 20px;padding:10px 18px 8px}
+.side .head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.head-text{flex:1 1 320px;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px}
+.side .kicker{flex:1 1 100%;font-size:12.5px;letter-spacing:2px;color:#9fc3ea}
+.side h1{font-size:clamp(20px,3.4vw,27px);margin:2px 0;line-height:1.3}
+.side h1 .nowrap{white-space:nowrap}
+.side .sub{font-size:13.5px;color:#c8dcf2}
+.stars{flex:0 1 220px;min-width:180px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 14px;font-size:14.5px}
+.stars .bar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:5px;overflow:hidden}
 .stars .bar i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .4s}
-.units{position:relative;display:flex;gap:10px;overflow-x:auto;padding:16px 22px 20px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.units{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 3px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .units::-webkit-scrollbar{display:none}
-.unit{flex:0 0 196px;scroll-snap-align:start;display:flex;gap:10px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.16);color:#eaf2fb;padding:13px;border-radius:14px;min-height:80px;font-weight:600}
-.unit .no{flex:0 0 28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
-.unit .tt{font-size:16px;line-height:1.35;min-width:0}
-.unit .zy{display:block;font-size:12px;color:#a9c6e4;font-weight:400;letter-spacing:1px;margin-top:2px}
+.unit{flex:0 0 auto;max-width:230px;scroll-snap-align:start;display:flex;gap:8px;align-items:center;text-align:left;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.16);color:#eaf2fb;padding:8px 12px;border-radius:99px;min-height:44px;font-weight:600}
+.unit .no{flex:0 0 25px;height:25px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:13px}
+.unit .tt{font-size:15px;line-height:1.3;white-space:nowrap}
+.unit .zy{display:none}
 .unit.cur{background:var(--yellow);border-color:var(--yellow);color:#4a3800}
-.unit.cur .zy{color:#7a6200}
 .unit.cur .no{background:#fff;color:#4a3800}
 .unit.done .no{background:var(--green);color:#fff}
 .unit:hover:not(.cur){background:rgba(255,255,255,.18)}
 
-.main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:20px 24px 14px}
-.topbar h2{font-size:clamp(21px,3.6vw,28px);margin:0;line-height:1.3}
-.topbar .pg{color:var(--muted);font-size:15.5px;white-space:nowrap}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;padding:9px 14px 10px;gap:9px}
+.topbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar h2{font-size:clamp(20px,3.2vw,26px);margin:0;line-height:1.3}
+.topbar .pg{color:var(--muted);font-size:14.5px;white-space:nowrap;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px}
 .topbar .spacer{flex:1}
-.tool{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-width:50px;min-height:48px;padding:9px 15px;font-size:15.5px}
+.tool{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-width:46px;min-height:44px;padding:8px 13px;font-size:15px;border-radius:99px}
 .tool.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 
-/* 中央主角：直式習作原頁佔滿欄寬 */
-.boardwrap{padding:0 18px;scroll-margin-top:8px}
-.board{background:#3d5a73;border-radius:20px;padding:12px;box-shadow:0 8px 24px rgba(22,54,92,.18)}
-.viewport{overflow:auto;max-height:calc(100dvh - var(--dock-h) - var(--safe) - 168px);min-height:380px;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
-.pagebox{position:relative;margin:0 auto;container-type:inline-size;line-height:0;aspect-ratio:1175/1472}
-.pagebox img{width:100%;height:100%;display:block}
+/* 中央主角：聚焦放大該小題的習作區塊 */
+.board{flex:1;min-height:0;display:flex;flex-direction:column;background:#3d5a73;border-radius:18px;padding:10px;box-shadow:0 8px 24px rgba(22,54,92,.18)}
+.app.write-mode{height:auto;min-height:100dvh}
+.app.write-mode .board{flex:0 0 44dvh}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:12px;background:#d9e4ef;cursor:grab;touch-action:none}
+.stage.dragging{cursor:grabbing}
+.pagebox{position:absolute;left:0;top:0;width:100%;container-type:inline-size;line-height:0;aspect-ratio:1175/1472;transform-origin:0 0;transition:transform .55s ease;will-change:transform}
+.pagebox.no-anim{transition:none}
+.pagebox img{width:100%;height:100%;display:block;background:#fff;box-shadow:0 2px 14px rgba(22,54,92,.25)}
 .mark{position:absolute;pointer-events:none;line-height:1.2}
-.mark.circle{border:3.5px solid var(--red);border-radius:50%;transform:rotate(-2deg)}
-.mark.bcircle{border:3.5px solid var(--blue);border-radius:50%;transform:rotate(-1deg)}
+.mark.circle{border:3px solid var(--red);border-radius:50%;transform:rotate(-2deg)}
+.mark.bcircle{border:3px solid var(--blue);border-radius:50%;transform:rotate(-1deg)}
 .mark.check{color:var(--pink);font-weight:900;transform:translate(-50%,-50%) rotate(-6deg)}
 .mark.pink{color:var(--pink);font-family:"DFKai-SB","KaiTi","BiauKai",serif;font-weight:700;transform:translate(-50%,-50%) rotate(-1.5deg);white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .mark.pink.vert{writing-mode:vertical-rl;letter-spacing:.08em}
-.mark.tip{background:#fff59d;border:2px solid #f2c94c;border-radius:10px;padding:6px 9px;font-size:2.7cqw;line-height:1.45;color:#5d4a00;font-weight:700;max-width:38%;box-shadow:0 3px 8px rgba(0,0,0,.18)}
 @keyframes pop{0%{opacity:0;scale:.7}100%{opacity:1;scale:1}}
 .mark.new{animation:pop .35s ease}
-@media (prefers-reduced-motion:reduce){.mark.new{animation:none}.stars .bar i{transition:none}}
-.pager{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 12px;margin-top:10px;padding:2px 2px 4px;color:#dcebf8;font-size:15.5px}
-.pager button{background:rgba(255,255,255,.15);color:#fff;width:150px;min-height:50px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.mark.new{animation:none}.stars .bar i{transition:none}.pagebox{transition:none}}
+.tipbox{position:absolute;left:12px;bottom:12px;max-width:min(430px,78%);background:#fff59d;border:2px solid #f2c94c;border-radius:12px;padding:10px 14px;font-size:clamp(16px,2.4vw,20px);line-height:1.5;color:#5d4a00;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.22);pointer-events:none}
+.minimap{position:absolute;right:10px;bottom:10px;width:56px;aspect-ratio:1175/1472;background:#fff;border:2px solid rgba(22,54,92,.35);border-radius:6px;overflow:hidden;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.minimap img{width:100%;height:100%;display:block;opacity:.85}
+.minimap i{position:absolute;border:2.5px solid var(--red);border-radius:3px;background:rgba(229,57,53,.12)}
+.stage-hint{position:absolute;left:12px;top:10px;background:rgba(22,54,92,.72);color:#fff;font-size:12.5px;border-radius:99px;padding:4px 11px;pointer-events:none}
+.pager{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3px 12px;padding:7px 2px 0;color:#dcebf8;font-size:15px}
+.pager button{background:rgba(255,255,255,.15);color:#fff;width:128px;min-height:40px;font-size:15px;border-radius:99px}
 #prevPage{grid-column:1;grid-row:1}
 #pageLabel{grid-column:2;grid-row:1;text-align:center;white-space:nowrap}
 #nextPage{grid-column:3;grid-row:1}
-.pager .dots{grid-column:1/-1;grid-row:2;display:flex;gap:5px;justify-content:center}
-.pager .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}
+.pager .dots{grid-column:2;grid-row:2;display:flex;gap:5px;justify-content:center}
+.pager .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
 .pager .dots i.on{background:var(--yellow)}
 
-/* 字幕條排在原頁下方，不遮住習作內容 */
-.caption{margin:18px 18px 0;background:#212b36;color:#fff;border-radius:16px;padding:20px 24px;font-size:clamp(21px,3vw,29px);line-height:1.6;font-weight:600;min-height:92px;display:flex;align-items:center;box-shadow:0 6px 18px rgba(22,54,92,.18)}
-.caption .who{color:var(--yellow);flex:0 0 auto;margin-right:10px;font-size:.72em}
-.done-row{padding:10px 20px 0;text-align:center;min-height:32px}
-.done-row .msg{color:var(--green);font-weight:700}
+/* 大字字幕：緊貼教材下方，永遠在畫面內 */
+.caption{background:#212b36;color:#fff;border-radius:16px;padding:10px 20px 12px;box-shadow:0 6px 18px rgba(22,54,92,.18)}
+.cap-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+.caption .who{color:#4a3800;background:var(--yellow);font-weight:800;font-size:13.5px;border-radius:99px;padding:3px 12px}
+.stepnum{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
+.cap-head .spacer{flex:1}
+.caption .tool{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);color:#fff;min-height:38px;min-width:38px;padding:6px 12px;font-size:14.5px}
+.caption .tool.on{background:var(--yellow);border-color:var(--yellow);color:#4a3800}
+.mobile-only{display:none}
+.cap-head .msg{color:#7ee2a8;font-weight:700;font-size:14.5px}
+#capText{font-size:clamp(24px,3.3vw,28px);line-height:1.55;font-weight:600;letter-spacing:.01em}
 
-.write{display:none;margin:14px 18px 4px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;scroll-margin-bottom:calc(var(--dock-h) + var(--safe) + 96px)}
+.write{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
 .write.show{display:block}
-.write h3{margin:0 0 4px;font-size:18px}
-.write p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
-.wgrid{display:grid;grid-template-columns:1fr;gap:12px}
+.write h3{margin:0 0 4px;font-size:20px}
+.write p{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.65}
+.wgrid{display:grid;grid-template-columns:1fr;gap:14px}
 @media (min-width:640px){.wgrid{grid-template-columns:1fr 1fr}}
-.wfield label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
-.wfield label span{color:var(--muted);font-weight:400;font-size:13px}
-.wfield input,.wfield textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fffdf7;scroll-margin-bottom:calc(var(--dock-h) + var(--safe) + 96px)}
-.wfield textarea{min-height:64px;resize:vertical;line-height:1.6}
+.wfield label{display:block;font-weight:700;font-size:16.5px;margin-bottom:6px}
+.wfield label span{color:var(--muted);font-weight:400;font-size:13.5px}
+.wfield input,.wfield textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:18px;font-family:inherit;background:#fffdf7;scroll-margin-bottom:170px}
+.wfield textarea{min-height:76px;resize:vertical;line-height:1.65}
 .wfield.full{grid-column:1/-1}
-.draft{margin-top:14px;background:#fff8e6;border:1.5px dashed #e6c65c;border-radius:12px;padding:14px 16px;line-height:1.9;font-size:17px;white-space:pre-wrap;min-height:60px}
-.draft:empty::before{content:"填好上面的格子，這裡就會自動組合成你的草稿喔。";color:var(--muted);font-size:15px}
-.write .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
-.write .copy{background:var(--navy);color:#fff;padding:11px 22px;border-radius:99px}
-.write .saved{color:var(--muted);font-size:13px}
-.foot-note{text-align:center;color:var(--muted);font-size:12px;padding:14px 16px 4px}
+.draft{margin-top:16px;background:#fff8e6;border:1.5px dashed #e6c65c;border-radius:12px;padding:16px 18px;line-height:1.95;font-size:19px;white-space:pre-wrap;min-height:64px}
+.draft:empty::before{content:"填好上面的格子，這裡就會自動組合成你的草稿喔。";color:var(--muted);font-size:16px}
+.write .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.write .copy{background:var(--navy);color:#fff;padding:12px 24px;border-radius:99px;min-height:50px}
+.write .saved{color:var(--muted);font-size:13.5px}
 
-/* 播放控制列固定在最下方，方便手指操作 */
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(980px,96vw);z-index:50;background:rgba(255,253,247,.97);backdrop-filter:blur(10px);border-top:1.5px solid var(--line);box-shadow:0 -8px 28px rgba(22,54,92,.2);padding:10px 18px calc(12px + var(--safe));display:flex;flex-direction:column;gap:9px}
-.dock-prog{display:flex;align-items:center;gap:10px;height:18px}
-.stepprog{flex:1;min-width:80px;height:8px;background:#e8dfcf;border-radius:99px;overflow:hidden}
+/* 控制列固定在底部（sticky，不遮內容），按鈕大而好按 */
+.dock{position:sticky;bottom:0;z-index:50;background:rgba(255,253,247,.97);backdrop-filter:blur(10px);border-top:1.5px solid var(--line);box-shadow:0 -8px 28px rgba(22,54,92,.18);padding:7px 14px calc(8px + var(--safe));display:flex;flex-direction:column;gap:7px}
+.dock-prog{display:flex;align-items:center;gap:10px}
+.stepprog{flex:1;height:8px;background:#e8dfcf;border-radius:99px;overflow:hidden}
 .stepprog i{display:block;height:100%;background:var(--green);transition:width .3s}
-.stepnum{color:var(--muted);font-size:14px;white-space:nowrap}
 .dock-row{display:flex;gap:8px;align-items:stretch}
-.dock .play{flex:1;min-width:0;background:var(--pink);color:#fff;font-size:19px;min-height:56px;padding:12px 16px;border-radius:99px;white-space:nowrap}
-.dock .ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-height:56px;padding:9px 16px;font-size:15.5px;white-space:nowrap}
+.dock .play{flex:1;min-width:0;background:var(--pink);color:#fff;font-size:19px;min-height:50px;padding:12px 16px;border-radius:99px;white-space:nowrap}
+.dock .ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-height:50px;padding:9px 16px;font-size:15.5px;white-space:nowrap;border-radius:99px}
 .rate{display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--muted);white-space:nowrap}
-.rate select{min-height:56px;border-radius:10px;border:1.5px solid var(--line);font-size:15.5px;padding:0 8px;background:#fff;font-family:inherit}
-.dock-row.sub button{flex:1;min-width:0;min-height:50px;font-size:16.5px;padding:9px 8px;white-space:nowrap;border-radius:99px}
+.rate select{min-height:50px;border-radius:99px;border:1.5px solid var(--line);font-size:15.5px;padding:0 10px;background:#fff;font-family:inherit}
+.dock-row.sub button{flex:1;min-width:0;min-height:44px;font-size:16.5px;padding:9px 8px;white-space:nowrap;border-radius:99px}
 #prevUnit,#nextUnit{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
 #doneBtn{background:var(--green);color:#fff}
 #againBtn{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 
-@media (max-width:1020px){
-  .app{width:100%}
-  .dock{width:100%}
-}
-@media (max-width:520px){
-  :root{--dock-h:150px}
-  .dock .play,.dock .ghost,.rate select{min-height:50px}
-  .dock-row.sub button{min-height:46px}
-  .boardwrap{padding:0 8px}
-  .board{padding:7px;border-radius:16px}
-  .viewport{min-height:320px}
-  .caption{margin:14px 10px 0}
-  .write{margin:12px 10px 4px}
-  .topbar{padding:16px 14px 10px}
-  .side .head{padding:14px 14px 2px}
-  .stars{flex:1 1 100%}
-  .unit{flex-basis:150px}
-  .topbar .tool{padding:7px 10px;min-width:40px}
-  .caption{font-size:20px;padding:15px 16px;min-height:78px}
-  .dock{padding-left:10px;padding-right:10px}
-  .dock .ghost{padding:8px 9px;font-size:13.5px}
-  .dock .play{font-size:16px;padding:10px 8px}
-  .rate .rate-label{display:none}
-  .dock-row.sub button{font-size:14px}
-  .pager button{width:102px;padding:8px 6px}
+@media (max-width:640px){
+  .app{height:auto;min-height:100dvh}
+  .mobile-only{display:inline-flex;align-items:center;justify-content:center}
+  .done-m{background:var(--green);color:#fff;border-radius:99px;min-height:40px;padding:8px 16px;font-size:15px;white-space:nowrap}
+  .side{padding:9px 12px 7px}
+  .side .kicker{display:none}
+  .side h1{font-size:19px}
+  .stars{display:none}
+  .topbar .pg{display:none}
+  .topbar h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px}
+  .topbar .spacer{display:none}
+  .cap-head{gap:7px;flex-wrap:nowrap}
+  .caption .who{padding:3px 9px;font-size:12.5px;white-space:nowrap}
+  .caption .tool{min-height:36px;min-width:34px;padding:5px 9px;font-size:13.5px;white-space:nowrap}
+  .done-m{padding:8px 13px;font-size:14.5px}
+  .board{flex:none}
+  .stage{height:46dvh;min-height:320px}
+  .app.write-mode .stage{height:auto}
+  .pager .dots{display:none}
+  .dock-row.sub{display:none}
+  .side .sub{display:none}
+  .stars{display:none}
+  .unit{min-height:42px;padding:6px 11px}
+  .unit .tt{font-size:14.5px}
+  .main{padding:8px 8px 10px;gap:8px}
+  .board{padding:7px;border-radius:15px}
+  .caption{padding:10px 15px 12px}
+  #capText{font-size:24px;line-height:1.55}
+  .pager button{width:104px;min-height:38px}
   .pager{font-size:13.5px}
+  .minimap{width:44px}
+  .tipbox{left:8px;bottom:8px;font-size:16px;padding:8px 11px}
+  .stage-hint{display:none}
+  .dock{padding-left:9px;padding-right:9px}
+  .dock .play,.dock .ghost,.rate select{min-height:48px}
+  .dock .ghost{padding:8px 10px;font-size:13.5px}
+  .dock .play{font-size:16.5px;padding:10px 8px}
+  .rate .rate-label{display:none}
+  .dock-row.sub button{min-height:44px;font-size:14.5px}
+  .topbar{gap:6px}
+  .topbar .tool{padding:6px 10px;min-width:40px;min-height:40px;font-size:14px}
+  .topbar .pg{padding:3px 10px;font-size:13.5px}
+  .write{padding:14px}
 }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app">
   <header class="side">
     <div class="head">
       <div class="head-text">
@@ -167,36 +193,44 @@ button:disabled{opacity:.4;cursor:default}
       <h2 id="unitTitle"></h2>
       <span class="pg" id="unitPage"></span>
       <span class="spacer"></span>
-      <button class="tool" id="zoomOut" aria-label="縮小">－</button>
-      <button class="tool" id="zoomFit">適合寬度</button>
-      <button class="tool" id="zoomIn" aria-label="放大">＋</button>
-      <button class="tool on" id="capToggle">字幕開</button>
+      <button class="mobile-only done-m" id="doneBtnM">✅ 我會了</button>
     </div>
 
-    <div class="boardwrap">
-      <div class="board">
-        <div class="viewport" id="viewport">
-          <div class="pagebox" id="pagebox">
-            <img id="pageImg" alt="習作原頁">
-            <div id="marks"></div>
-          </div>
+    <div class="board">
+      <div class="stage" id="stage">
+        <div class="pagebox" id="pagebox">
+          <img id="pageImg" alt="習作原頁">
+          <div id="marks"></div>
         </div>
-        <div class="pager">
-          <button id="prevPage">◀ 上一頁</button>
-          <span id="pageLabel"></span>
-          <span class="dots" id="pageDots"></span>
-          <button id="nextPage">下一頁 ▶</button>
-        </div>
+        <div class="stage-hint">拖曳可以移動畫面・點兩下看整頁</div>
+        <div class="tipbox" id="tipBox" hidden></div>
+        <div class="minimap" aria-hidden="true"><img id="miniImg" alt=""><i id="miniRect"></i></div>
+      </div>
+      <div class="pager">
+        <button id="prevPage">◀ 上一頁</button>
+        <span id="pageLabel"></span>
+        <span class="dots" id="pageDots"></span>
+        <button id="nextPage">下一頁 ▶</button>
       </div>
     </div>
 
-    <div class="caption" id="caption"><span class="who">婷婷老師</span><span id="capText"></span></div>
-
-    <div class="done-row"><span class="msg" id="doneMsg"></span></div>
+    <div class="caption" id="caption">
+      <div class="cap-head">
+        <span class="who">婷婷老師</span>
+        <span class="msg" id="doneMsg"></span>
+        <span class="spacer"></span>
+        <button class="tool" id="wholeBtn" aria-pressed="false">看整頁</button>
+        <button class="tool" id="zoomOut" aria-label="縮小">－</button>
+        <button class="tool" id="zoomIn" aria-label="放大">＋</button>
+        <button class="tool on" id="capToggle">字幕開</button>
+        <button class="tool mobile-only" id="againBtnM" aria-label="再聽一次">🔁</button>
+      </div>
+      <div id="capText"></div>
+    </div>
 
     <section class="write" id="writeBox">
       <h3>✏️ 換以晴寫寫看：○○的拿手菜</h3>
-      <p>照著習作第16–17頁的提醒，一格一格回答。想到什麼就寫什麼，寫完下面會自動組合成草稿，再抄到習作上。</p>
+      <p>照著習作第16–17頁的提醒，一格一格回答。想到什麼就寫什麼，寫完下面會自動組合成草稿，再抄到習作上。進度和寫作內容會存在這台裝置，下次打開接著學。</p>
       <div class="wgrid" id="wgrid"></div>
       <div class="draft" id="draft"></div>
       <div class="row">
@@ -205,33 +239,28 @@ button:disabled{opacity:.4;cursor:default}
         <span class="saved">你寫的內容會自動存在這台裝置</span>
       </div>
     </section>
-
-    <div class="foot-note">進度和寫作內容會存在這台裝置，下次打開接著學</div>
   </main>
-</div>
 
-<div class="dock" id="dock">
-  <div class="dock-prog">
-    <div class="stepprog"><i id="stepBar"></i></div>
-    <span class="stepnum" id="stepNum"></span>
-  </div>
-  <div class="dock-row">
-    <button class="ghost" id="prevStep">⏮ 上一句</button>
-    <button class="play" id="playBtn">▶ 播放講解</button>
-    <button class="ghost" id="nextStep">下一句 ⏭</button>
-    <label class="rate"><span class="rate-label">速度</span>
-      <select id="rateSel" aria-label="播放速度">
-        <option value="0.75">慢一點</option>
-        <option value="0.9" selected>正常</option>
-        <option value="1.05">快一點</option>
-      </select>
-    </label>
-  </div>
-  <div class="dock-row sub">
-    <button id="prevUnit">◀ 上一題</button>
-    <button id="doneBtn">✅ 我會了</button>
-    <button id="againBtn">🔁 再聽一次</button>
-    <button id="nextUnit">下一題 ▶</button>
+  <div class="dock" id="dock">
+    <div class="dock-prog"><div class="stepprog"><i id="stepBar"></i></div><span class="stepnum" id="stepNum"></span></div>
+    <div class="dock-row">
+      <button class="ghost" id="prevStep">⏮ 上一句</button>
+      <button class="play" id="playBtn">▶ 播放講解</button>
+      <button class="ghost" id="nextStep">下一句 ⏭</button>
+      <label class="rate"><span class="rate-label">速度</span>
+        <select id="rateSel" aria-label="播放速度">
+          <option value="0.75">慢一點</option>
+          <option value="0.9" selected>正常</option>
+          <option value="1.05">快一點</option>
+        </select>
+      </label>
+    </div>
+    <div class="dock-row sub">
+      <button id="prevUnit">◀ 上一題</button>
+      <button id="doneBtn">✅ 我會了</button>
+      <button id="againBtn">🔁 再聽一次</button>
+      <button id="nextUnit">下一題 ▶</button>
+    </div>
   </div>
 </div>
 
@@ -335,6 +364,22 @@ var UNITS = [
 ]}
 ];
 
+
+/* 每一步聚焦的習作區塊 [x, y, 寬, 高]（占整頁百分比）：只秀該小題並放大，注音與題目字清楚 */
+var VIEWS = [
+ [[50,2,50,36],[46,6,52,36],[46,6,52,36],[36,2,62,32],[32,2,66,36]],
+ [[34,12,64,32],[34,24,64,34],[34,34,64,34],[30,36,64,38],[30,50,64,38],[28,56,66,42],[0,0,100,100]],
+ [[2,3,54,34],[2,12,52,32],[2,28,52,32],[2,44,52,32],[2,56,54,38]],
+ [[6,4,92,36],[4,38,76,34],[4,52,76,34],[4,10,76,34],[4,24,76,34],[4,60,78,38]],
+ [[56,2,44,38],[48,2,52,44],[50,2,50,44],[50,2,50,44]],
+ [[38,2,60,42],[38,2,60,42],[32,2,58,48],[32,2,58,48]],
+ [[0,2,54,48],[0,2,54,48],[0,2,54,48],[0,2,54,48],[0,2,54,50]],
+ [[58,2,42,34],[50,14,50,40],[50,38,50,46],[40,16,56,44],[32,30,56,44],[24,2,58,46]],
+ [[16,6,60,44],[0,6,58,46],[54,20,46,54],[46,6,54,54],[46,6,54,54]],
+ [[16,6,66,44],[16,42,66,46],[8,34,74,50],[0,28,60,60],[0,28,60,60]],
+ [[50,2,50,46],[40,36,58,56],[16,36,60,56],[0,36,58,56],[0,2,100,66],[6,50,88,46]]
+];
+
 var WFIELDS = [
  {id:"who",label:"1. 誰的拿手菜？",hint:"例如：奶奶、媽媽、爸爸",ph:"奶奶"},
  {id:"dish",label:"2. 這道菜叫什麼？",hint:"例如：排骨粥、滷肉飯",ph:"排骨粥"},
@@ -356,7 +401,8 @@ try{
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 
 var cur = Math.min(state.unit, UNITS.length-1), step = 0, page = UNITS[cur].steps[0].p;
-var zoom = 100, playing = false, utterance = null, started = false;
+var whole = false, zoomMul = 1, playing = false, utterance = null;
+var view = {z:1, tx:0, ty:0};
 var $ = function(id){ return document.getElementById(id); };
 
 function renderUnits(){
@@ -380,32 +426,51 @@ function centerUnitChip(smooth){
   var box = $("units"), el = box.querySelector(".unit.cur");
   if(!el) return;
   var left = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
-  if(smooth && box.scrollTo) box.scrollTo({left:left, behavior:"smooth"});
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(smooth && !reduce && box.scrollTo) box.scrollTo({left:left, behavior:"smooth"});
   else box.scrollLeft = left;
 }
-function scrollToMark(){
-  var st = UNITS[cur].steps[step], vp = $("viewport"), box = $("pagebox");
-  var mk = null;
-  (st.m || []).forEach(function(m){ if(mk === null && m.y !== undefined) mk = m; });
-  if(!mk) return;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var behavior = reduce ? "auto" : "smooth";
-  var mkY = ((mk.y + (mk.h ? mk.h/2 : 0)) / 100) * box.offsetHeight;
-  var mkX = ((mk.x + (mk.w ? mk.w/2 : 0)) / 100) * box.offsetWidth;
-  var viewY = mkY - vp.scrollTop, viewX = mkX - vp.scrollLeft;
-  var top = vp.scrollTop, left = vp.scrollLeft;
-  if(viewY < 50 || viewY > vp.clientHeight - 60) top = Math.max(0, mkY - vp.clientHeight * 0.42);
-  if(viewX < 40 || viewX > vp.clientWidth - 40) left = Math.max(0, mkX - vp.clientWidth / 2);
-  if(top !== vp.scrollTop || left !== vp.scrollLeft) vp.scrollTo({top:top, left:left, behavior:behavior});
-  var bw = document.querySelector(".boardwrap"), r = bw.getBoundingClientRect();
-  if(r.top < 0 || r.top > 120) window.scrollTo({top:window.scrollY + r.top - 8, behavior:behavior});
+
+/* 把聚焦區塊放大填滿舞台：平移＋縮放整頁，標註跟著一起放大 */
+function clampPan(tx, ty, z, W, H){
+  var pw = W * z, ph = W * (1472/1175) * z;
+  tx = pw <= W ? (W - pw) / 2 : Math.min(0, Math.max(W - pw, tx));
+  ty = ph <= H ? (H - ph) / 2 : Math.min(0, Math.max(H - ph, ty));
+  return [tx, ty];
 }
-function scrollBoardTop(){
-  var b = document.querySelector(".boardwrap");
-  if(!b) return;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  b.scrollIntoView({block:"start", behavior:reduce ? "auto" : "smooth"});
+function applyView(animate){
+  var box = $("pagebox");
+  box.classList.toggle("no-anim", !animate);
+  box.style.transform = "translate(" + view.tx + "px," + view.ty + "px) scale(" + view.z + ")";
+  /* 小地圖：紅框標出現在看的是整頁的哪一塊 */
+  var stage = $("stage"), W = stage.clientWidth, H = stage.clientHeight;
+  if(W && H){
+    var pw = W * view.z, ph = W * (1472/1175) * view.z;
+    var r = $("miniRect");
+    var x = Math.max(0, -view.tx / pw * 100), y = Math.max(0, -view.ty / ph * 100);
+    var w = Math.min(100 - x, W / pw * 100), h = Math.min(100 - y, H / ph * 100);
+    r.style.left = x + "%"; r.style.top = y + "%"; r.style.width = w + "%"; r.style.height = h + "%";
+  }
 }
+function fitView(animate){
+  var stage = $("stage"), W = stage.clientWidth, H = stage.clientHeight;
+  if(!W || !H) return;
+  var v = whole ? [0,0,100,100] : VIEWS[cur][step];
+  var vhEff = (!whole && v[2] <= 80) ? Math.min(v[3], 32) : v[3];
+  var z = Math.min(100 / v[2], 79.83 * H / (W * vhEff)) * zoomMul;
+  z = Math.max(0.28, Math.min(3.2, z));
+  var cx = (v[0] + v[2]/2) / 100 * W;
+  var cy = (v[1] + v[3]/2) / 100 * W * (1472/1175);
+  var p = clampPan(W/2 - cx * z, H/2 - cy * z, z, W, H);
+  view = {z:z, tx:p[0], ty:p[1]};
+  applyView(animate);
+  $("wholeBtn").textContent = whole ? "看局部" : "看整頁";
+  $("wholeBtn").setAttribute("aria-pressed", whole ? "true" : "false");
+  $("wholeBtn").classList.toggle("on", whole);
+  $("zoomIn").disabled = zoomMul >= 2.2;
+  $("zoomOut").disabled = zoomMul <= 0.6;
+}
+function resetView(){ whole = false; zoomMul = 1; }
 
 function renderPage(newStep){
   var u = UNITS[cur], st = u.steps[step];
@@ -413,17 +478,19 @@ function renderPage(newStep){
   $("unitPage").textContent = u.pages;
   $("pageImg").src = PAGES[page];
   $("pageImg").alt = "習作第" + PAGE_NAMES[page] + "頁原頁";
+  $("miniImg").src = PAGES[page];
   $("pageLabel").textContent = "習作第 " + PAGE_NAMES[page] + " 頁（共8頁）";
   $("prevPage").disabled = page===0;
   $("nextPage").disabled = page===7;
   var dots = $("pageDots"); dots.innerHTML = "";
   PAGE_NAMES.forEach(function(_,i){ var d=document.createElement("i"); if(i===page)d.className="on"; dots.appendChild(d); });
-  $("pagebox").style.width = zoom + "%";
   var marks = $("marks"); marks.innerHTML = "";
+  var tip = null;
   for(var i=0;i<=step;i++){
     var s = u.steps[i];
     (s.m||[]).forEach(function(mk){
       if(s.p !== page) return;
+      if(mk.t==="tip"){ tip = mk.s; return; }
       var el = document.createElement("div");
       var isNew = newStep && i===step;
       if(mk.t==="c"||mk.t==="b"){
@@ -435,25 +502,35 @@ function renderPage(newStep){
       }else if(mk.t==="x"){
         el.className = "mark pink" + (mk.v?" vert":"") + (isNew?" new":"");
         el.textContent = mk.s; el.style.left=mk.x+"%"; el.style.top=mk.y+"%"; el.style.fontSize=mk.fs+"cqw";
-      }else if(mk.t==="tip"){
-        el.className = "mark tip" + (isNew?" new":"");
-        el.textContent = "💡 " + mk.s; el.style.left=mk.x+"%"; el.style.top=mk.y+"%";
       }
       marks.appendChild(el);
     });
   }
+  var tipBox = $("tipBox");
+  tipBox.hidden = !tip;
+  if(tip) tipBox.textContent = "💡 " + tip;
   $("capText").textContent = st.say;
-  $("caption").style.display = state.cap ? "flex" : "none";
+  $("caption").style.display = state.cap ? "block" : "none";
   $("capToggle").textContent = state.cap ? "字幕開" : "字幕關";
   $("capToggle").classList.toggle("on", state.cap);
   $("stepNum").textContent = "第 " + (step+1) + " / " + u.steps.length + " 句";
   $("stepBar").style.width = ((step+1)/u.steps.length*100) + "%";
   $("prevStep").disabled = step===0;
   $("nextStep").disabled = step===u.steps.length-1;
-  $("writeBox").classList.toggle("show", cur===UNITS.length-1);
+  var isWrite = cur===UNITS.length-1;
+  $("writeBox").classList.toggle("show", isWrite);
+  $("app").classList.toggle("write-mode", isWrite);
   $("doneMsg").textContent = state.done[cur] ? "這一題你已經學會了 ✓" : "";
   renderUnits();
-  if(newStep && started && window.requestAnimationFrame) requestAnimationFrame(scrollToMark);
+  fitView(!!newStep);
+  if(window.innerWidth <= 640 && !isWrite && window.requestAnimationFrame){
+    requestAnimationFrame(function(){
+      var cap = $("caption"), dock = $("dock");
+      if(cap.style.display === "none") return;
+      var delta = cap.getBoundingClientRect().bottom - (window.innerHeight - dock.offsetHeight) + 8;
+      if(delta > 0) window.scrollBy(0, delta);
+    });
+  }
 }
 
 function speak(text, onend){
@@ -476,45 +553,86 @@ function setPlaying(v){
 function playStep(){
   var u = UNITS[cur];
   speak(u.steps[step].say, function(){
-    if(step < u.steps.length-1){ step++; page = u.steps[step].p; renderPage(true); playStep(); }
+    if(step < u.steps.length-1){ step++; page = u.steps[step].p; resetView(); renderPage(true); playStep(); }
     else setPlaying(false);
   });
 }
 $("playBtn").onclick = function(){
   if(playing){ setPlaying(false); }
-  else{ setPlaying(true); scrollToMark(); playStep(); }
+  else{ setPlaying(true); playStep(); }
 };
-$("prevStep").onclick = function(){ if(step>0){ step--; page=UNITS[cur].steps[step].p; renderPage(true); if(playing) playStep(); } };
-$("nextStep").onclick = function(){ if(step<UNITS[cur].steps.length-1){ step++; page=UNITS[cur].steps[step].p; renderPage(true); if(playing) playStep(); } };
+function goStep(d){
+  var n = step + d;
+  if(n < 0 || n >= UNITS[cur].steps.length) return;
+  step = n; page = UNITS[cur].steps[step].p; resetView(); renderPage(true);
+  if(playing) playStep();
+}
+$("prevStep").onclick = function(){ goStep(-1); };
+$("nextStep").onclick = function(){ goStep(1); };
 $("rateSel").value = String(state.rate);
 $("rateSel").onchange = function(){ state.rate = parseFloat(this.value); save(); if(playing) playStep(); };
 $("capToggle").onclick = function(){ state.cap = !state.cap; save(); renderPage(false); };
 
 function goUnit(i){
   setPlaying(false);
-  cur = i; step = 0; page = UNITS[cur].steps[0].p;
+  cur = i; step = 0; page = UNITS[cur].steps[0].p; resetView();
   state.unit = cur; save();
   renderPage(true);
-  $("viewport").scrollLeft = 0;
   centerUnitChip(true);
+  window.scrollTo(0, 0);
 }
 $("prevUnit").onclick = function(){ if(cur>0) goUnit(cur-1); };
 $("nextUnit").onclick = function(){ if(cur<UNITS.length-1) goUnit(cur+1); };
-$("prevPage").onclick = function(){ if(page>0){ page--; renderPage(false); $("viewport").scrollLeft=0; scrollBoardTop(); } };
-$("nextPage").onclick = function(){ if(page<7){ page++; renderPage(false); $("viewport").scrollLeft=0; scrollBoardTop(); } };
-$("zoomIn").onclick = function(){ zoom = Math.min(280, zoom+30); renderPage(false); };
-$("zoomOut").onclick = function(){ zoom = Math.max(60, zoom-30); renderPage(false); };
-$("zoomFit").onclick = function(){ zoom = 100; renderPage(false); $("viewport").scrollLeft=0; };
+$("prevPage").onclick = function(){ if(page>0){ page--; whole = true; zoomMul = 1; renderPage(true); } };
+$("nextPage").onclick = function(){ if(page<7){ page++; whole = true; zoomMul = 1; renderPage(true); } };
+$("wholeBtn").onclick = function(){
+  whole = !whole; zoomMul = 1;
+  if(!whole) page = UNITS[cur].steps[step].p;
+  renderPage(true);
+};
+$("zoomIn").onclick = function(){ zoomMul = Math.min(2.2, zoomMul + 0.3); fitView(true); };
+$("zoomOut").onclick = function(){ zoomMul = Math.max(0.6, zoomMul - 0.3); fitView(true); };
 
-$("doneBtn").onclick = function(){
+/* 拖曳平移、點兩下切換整頁 */
+(function(){
+  var stage = $("stage"), drag = null;
+  stage.addEventListener("pointerdown", function(e){
+    drag = {x:e.clientX, y:e.clientY, tx:view.tx, ty:view.ty};
+    stage.classList.add("dragging");
+    if(stage.setPointerCapture) try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  stage.addEventListener("pointermove", function(e){
+    if(!drag) return;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var p = clampPan(drag.tx + (e.clientX - drag.x), drag.ty + (e.clientY - drag.y), view.z, W, H);
+    view.tx = p[0]; view.ty = p[1];
+    applyView(false);
+  });
+  function end(){ drag = null; stage.classList.remove("dragging"); }
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+  stage.addEventListener("dblclick", function(){ $("wholeBtn").click(); });
+  if(window.ResizeObserver){
+    var first = true;
+    new ResizeObserver(function(){ if(first){ first = false; return; } fitView(false); }).observe(stage);
+  }else{
+    window.addEventListener("resize", function(){ fitView(false); });
+  }
+})();
+
+function doDone(){
   state.done[cur] = true; save(); renderPage(false);
   if(cur < UNITS.length-1){ $("doneMsg").textContent = "太棒了！接著下一題 👉"; setTimeout(function(){ goUnit(cur+1); }, 700); }
   else $("doneMsg").textContent = "全部單元都完成了，以晴好厲害！🎉";
-};
-$("againBtn").onclick = function(){
-  step = 0; page = UNITS[cur].steps[0].p; renderPage(true);
+}
+$("doneBtn").onclick = doDone;
+$("doneBtnM").onclick = doDone;
+function doAgain(){
+  step = 0; page = UNITS[cur].steps[0].p; resetView(); renderPage(true);
   setPlaying(true); playStep();
-};
+}
+$("againBtn").onclick = doAgain;
+$("againBtnM").onclick = doAgain;
 
 function buildWrite(){
   var grid = $("wgrid"); grid.innerHTML = "";
@@ -523,6 +641,7 @@ function buildWrite(){
     d.className = "wfield" + (f.full?" full":"");
     var input = f.ta ? document.createElement("textarea") : document.createElement("input");
     input.id = "w_"+f.id; input.placeholder = f.ph; input.value = state.write[f.id]||"";
+    input.setAttribute("aria-label", f.label);
     input.oninput = function(){ state.write[f.id] = this.value; save(); renderDraft(); };
     d.innerHTML = "<label>"+f.label+" <span>"+f.hint+"</span></label>";
     d.appendChild(input);
@@ -558,8 +677,7 @@ $("copyBtn").onclick = function(){
 };
 
 buildWrite();
-renderPage(true);
-started = true;
+renderPage(false);
 centerUnitChip(false);
 if("speechSynthesis" in window) speechSynthesis.getVoices();
 </script>
