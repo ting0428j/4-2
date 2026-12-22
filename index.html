@@ -8,54 +8,59 @@
 <style>
 :root{
   --navy:#16365c; --navy2:#0f2a49; --yellow:#ffd94d; --pink:#e91e7f; --red:#e53935;
-  --blue:#1565c0; --bg:#fdf6ec; --card:#fff; --ink:#263238; --muted:#6b7a8d;
-  --green:#2e9e5b; --line:#e3d9c8;
+  --blue:#1565c0; --bg:#eef2f6; --card:#fff; --ink:#263238; --muted:#6b7a8d;
+  --green:#2e9e5b; --line:#dbe3ec;
   --safe:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:#d7e3ef;color:var(--ink)}
-button{font-family:inherit;cursor:pointer;border:none;border-radius:12px;min-height:44px;padding:9px 16px;font-size:16px;font-weight:700}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:12px;min-height:40px;padding:7px 14px;font-size:15px;font-weight:700}
 button:disabled{opacity:.38;cursor:default}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
-/* 直式寬欄：一整個畫面就是一堂課，標題／教材／字幕／控制同時看得到 */
-.app{width:min(980px,100%);margin:0 auto;height:100dvh;background:var(--bg);box-shadow:0 0 36px rgba(22,54,92,.22);display:flex;flex-direction:column}
+/* 比例比照範例：左欄課程地圖約 1/4，右側習作舞台佔約 4/5 高度，字幕與控制台各一條精簡列 */
+.app{display:grid;grid-template-columns:clamp(248px,23vw,320px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:100dvh}
+.app.write-mode{height:auto;min-height:100dvh}
 
-/* 上方：簡潔標題＋單元列 */
-.side{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;border-radius:0 0 20px 20px;padding:10px 18px 8px}
-.side .head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.head-text{flex:1 1 320px;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px}
-.side .kicker{flex:1 1 100%;font-size:12.5px;letter-spacing:2px;color:#9fc3ea}
-.side h1{font-size:clamp(20px,3.4vw,27px);margin:2px 0;line-height:1.3}
-.side h1 .nowrap{white-space:nowrap}
-.side .sub{font-size:13.5px;color:#c8dcf2}
-.stars{flex:0 1 220px;min-width:180px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 14px;font-size:14.5px}
-.stars .bar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:5px;overflow:hidden}
+/* 左欄：深藍課程地圖 */
+.side{grid-row:1/-1;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:14px 12px 12px;gap:8px}
+.app.write-mode .side{position:sticky;top:0;height:100dvh;align-self:start}
+.side .kicker{font-size:11.5px;letter-spacing:2px;color:#9fc3ea}
+.side h1{font-size:20px;margin:3px 0 2px;line-height:1.35}
+.side .sub{font-size:12.5px;color:#c8dcf2}
+.stars{background:rgba(255,255,255,.12);border-radius:10px;padding:7px 12px;font-size:13.5px}
+.stars .bar{height:7px;background:rgba(255,255,255,.25);border-radius:99px;margin-top:5px;overflow:hidden}
 .stars .bar i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .4s}
-.units{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 3px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.units::-webkit-scrollbar{display:none}
-.unit{flex:0 0 auto;max-width:230px;scroll-snap-align:start;display:flex;gap:8px;align-items:center;text-align:left;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.16);color:#eaf2fb;padding:8px 12px;border-radius:99px;min-height:44px;font-weight:600}
-.unit .no{flex:0 0 25px;height:25px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:13px}
-.unit .tt{font-size:15px;line-height:1.3;white-space:nowrap}
-.unit .zy{display:none}
+.units{position:relative;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px;scrollbar-width:thin}
+.unit{flex:0 0 auto;width:100%;display:flex;gap:9px;align-items:center;text-align:left;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.14);color:#eaf2fb;padding:7px 11px;border-radius:12px;min-height:48px;font-weight:600}
+.unit .no{flex:0 0 26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:13px}
+.unit .tt{font-size:15.5px;line-height:1.3;min-width:0}
+.unit .zy{display:block;font-size:11.5px;font-weight:400;color:#a9c6e4;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .unit.cur{background:var(--yellow);border-color:var(--yellow);color:#4a3800}
-.unit.cur .no{background:#fff;color:#4a3800}
+.unit.cur .no{background:var(--red);color:#fff}
+.unit.cur .zy{color:#7a5c00}
 .unit.done .no{background:var(--green);color:#fff}
 .unit:hover:not(.cur){background:rgba(255,255,255,.18)}
+.side-foot{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.side-foot button{min-height:40px;font-size:14.5px;border-radius:10px;background:rgba(255,255,255,.13);color:#fff;padding:7px 6px;white-space:nowrap}
+.side-foot button:hover:not(:disabled){background:rgba(255,255,255,.22)}
+#doneBtn{grid-column:1/-1;background:var(--green);font-size:15.5px}
+#againBtn{grid-column:1/-1}
 
-.main{flex:1;min-height:0;display:flex;flex-direction:column;padding:9px 14px 10px;gap:9px}
-.topbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.topbar h2{font-size:clamp(20px,3.2vw,26px);margin:0;line-height:1.3}
-.topbar .pg{color:var(--muted);font-size:14.5px;white-space:nowrap;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px}
+/* 右側：白色教材板，習作是絕對主角 */
+.main{position:relative;grid-column:2;min-height:0;min-width:0;display:flex;flex-direction:column;padding:10px 12px 8px;gap:8px}
+.topbar{position:absolute;top:20px;left:22px;right:22px;z-index:6;display:flex;align-items:center;gap:7px;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.topbar h2{font-size:17px;margin:0;line-height:1.3;background:rgba(255,255,255,.94);border-radius:99px;padding:7px 14px;box-shadow:0 2px 10px rgba(22,54,92,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44%}
+.topbar .pg{color:var(--navy);font-size:13px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.94);border-radius:99px;padding:7px 11px;box-shadow:0 2px 10px rgba(22,54,92,.18)}
 .topbar .spacer{flex:1}
-.tool{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-width:46px;min-height:44px;padding:8px 13px;font-size:15px;border-radius:99px}
+.tool{background:rgba(255,255,255,.94);border:1.5px solid var(--line);color:var(--ink);min-width:40px;min-height:38px;padding:6px 12px;font-size:14.5px;border-radius:99px;box-shadow:0 2px 10px rgba(22,54,92,.14)}
 .tool.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mobile-only{display:none}
 
-/* 中央主角：聚焦放大該小題的習作區塊 */
-.board{flex:1;min-height:0;display:flex;flex-direction:column;background:#3d5a73;border-radius:18px;padding:10px;box-shadow:0 8px 24px rgba(22,54,92,.18)}
-.app.write-mode{height:auto;min-height:100dvh}
-.app.write-mode .board{flex:0 0 44dvh}
+.board{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:8px;box-shadow:0 8px 24px rgba(22,54,92,.14)}
+.app.write-mode .board{flex:0 0 62dvh}
 .stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:12px;background:#d9e4ef;cursor:grab;touch-action:none}
 .stage.dragging{cursor:grabbing}
 .pagebox{position:absolute;left:0;top:0;width:100%;container-type:inline-size;line-height:0;aspect-ratio:1175/1472;transform-origin:0 0;transition:transform .55s ease;will-change:transform}
@@ -70,31 +75,28 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @keyframes pop{0%{opacity:0;scale:.7}100%{opacity:1;scale:1}}
 .mark.new{animation:pop .35s ease}
 @media (prefers-reduced-motion:reduce){.mark.new{animation:none}.stars .bar i{transition:none}.pagebox{transition:none}}
-.tipbox{position:absolute;left:12px;bottom:12px;max-width:min(430px,78%);background:#fff59d;border:2px solid #f2c94c;border-radius:12px;padding:10px 14px;font-size:clamp(16px,2.4vw,20px);line-height:1.5;color:#5d4a00;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.22);pointer-events:none}
-.minimap{position:absolute;right:10px;bottom:10px;width:56px;aspect-ratio:1175/1472;background:#fff;border:2px solid rgba(22,54,92,.35);border-radius:6px;overflow:hidden;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.tipbox{position:absolute;left:12px;bottom:56px;max-width:min(430px,74%);background:#fff59d;border:2px solid #f2c94c;border-radius:12px;padding:9px 13px;font-size:clamp(15px,2vw,19px);line-height:1.5;color:#5d4a00;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.22);pointer-events:none;z-index:4}
+.minimap{position:absolute;right:10px;top:56px;width:50px;aspect-ratio:1175/1472;background:#fff;border:2px solid rgba(22,54,92,.35);border-radius:6px;overflow:hidden;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:4}
 .minimap img{width:100%;height:100%;display:block;opacity:.85}
 .minimap i{position:absolute;border:2.5px solid var(--red);border-radius:3px;background:rgba(229,57,53,.12)}
-.stage-hint{position:absolute;left:12px;top:10px;background:rgba(22,54,92,.72);color:#fff;font-size:12.5px;border-radius:99px;padding:4px 11px;pointer-events:none}
-.pager{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3px 12px;padding:7px 2px 0;color:#dcebf8;font-size:15px}
-.pager button{background:rgba(255,255,255,.15);color:#fff;width:128px;min-height:40px;font-size:15px;border-radius:99px}
-#prevPage{grid-column:1;grid-row:1}
-#pageLabel{grid-column:2;grid-row:1;text-align:center;white-space:nowrap}
-#nextPage{grid-column:3;grid-row:1}
-.pager .dots{grid-column:2;grid-row:2;display:flex;gap:5px;justify-content:center}
-.pager .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
-.pager .dots i.on{background:var(--yellow)}
+.stage-hint{position:absolute;left:12px;bottom:14px;background:rgba(22,54,92,.68);color:#fff;font-size:12px;border-radius:99px;padding:4px 10px;pointer-events:none;z-index:4}
+/* 翻頁列浮在舞台下緣中央，不佔舞台高度 */
+.pager{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;background:rgba(15,42,73,.88);border-radius:99px;padding:4px 8px;color:#fff;font-size:13.5px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pager button{background:transparent;color:#fff;min-height:34px;padding:5px 10px;font-size:14px;border-radius:99px;white-space:nowrap}
+.pager button:hover:not(:disabled){background:rgba(255,255,255,.18)}
+#pageLabel{white-space:nowrap;padding:0 4px;font-weight:700}
+.pager .dots{display:none}
 
-/* 大字字幕：緊貼教材下方，永遠在畫面內 */
-.caption{background:#212b36;color:#fff;border-radius:16px;padding:10px 20px 12px;box-shadow:0 6px 18px rgba(22,54,92,.18)}
-.cap-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:2px}
-.caption .who{color:#4a3800;background:var(--yellow);font-weight:800;font-size:13.5px;border-radius:99px;padding:3px 12px}
-.stepnum{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
-.cap-head .spacer{flex:1}
-.caption .tool{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);color:#fff;min-height:38px;min-width:38px;padding:6px 12px;font-size:14.5px}
+/* 字幕：教材板下方一條深色帶，一次一句 */
+.caption{display:flex;align-items:center;gap:12px;background:#212b36;color:#fff;border-radius:14px;padding:9px 16px;box-shadow:0 6px 18px rgba(22,54,92,.16)}
+.caption .who{flex:0 0 auto;color:#4a3800;background:var(--yellow);font-weight:800;font-size:13px;border-radius:99px;padding:4px 11px;white-space:nowrap}
+#capText{flex:1;min-width:0;font-size:clamp(20px,2.5vw,24px);line-height:1.45;font-weight:600;letter-spacing:.01em}
+.cap-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.stepnum{color:#9fb2c5;font-size:12.5px;font-weight:700;white-space:nowrap}
+.caption .msg{color:#7ee2a8;font-weight:700;font-size:13px;white-space:nowrap}
+.caption .tool{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);color:#fff;min-height:34px;min-width:34px;padding:5px 11px;font-size:13.5px;box-shadow:none}
 .caption .tool.on{background:var(--yellow);border-color:var(--yellow);color:#4a3800}
-.mobile-only{display:none}
-.cap-head .msg{color:#7ee2a8;font-weight:700;font-size:14.5px}
-#capText{font-size:clamp(24px,3.3vw,28px);line-height:1.55;font-weight:600;letter-spacing:.01em}
+.cap-btns{display:flex;gap:6px}
 
 .write{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
 .write.show{display:block}
@@ -104,72 +106,69 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @media (min-width:640px){.wgrid{grid-template-columns:1fr 1fr}}
 .wfield label{display:block;font-weight:700;font-size:16.5px;margin-bottom:6px}
 .wfield label span{color:var(--muted);font-weight:400;font-size:13.5px}
-.wfield input,.wfield textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:18px;font-family:inherit;background:#fffdf7;scroll-margin-bottom:170px}
+.wfield input,.wfield textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:18px;font-family:inherit;background:#fffdf7;scroll-margin-bottom:120px}
 .wfield textarea{min-height:76px;resize:vertical;line-height:1.65}
 .wfield.full{grid-column:1/-1}
 .draft{margin-top:16px;background:#fff8e6;border:1.5px dashed #e6c65c;border-radius:12px;padding:16px 18px;line-height:1.95;font-size:19px;white-space:pre-wrap;min-height:64px}
 .draft:empty::before{content:"填好上面的格子，這裡就會自動組合成你的草稿喔。";color:var(--muted);font-size:16px}
 .write .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
-.write .copy{background:var(--navy);color:#fff;padding:12px 24px;border-radius:99px;min-height:50px}
+.write .copy{background:var(--navy);color:#fff;padding:11px 22px;border-radius:99px;min-height:48px}
 .write .saved{color:var(--muted);font-size:13.5px}
 
-/* 控制列固定在底部（sticky，不遮內容），按鈕大而好按 */
-.dock{position:sticky;bottom:0;z-index:50;background:rgba(255,253,247,.97);backdrop-filter:blur(10px);border-top:1.5px solid var(--line);box-shadow:0 -8px 28px rgba(22,54,92,.18);padding:7px 14px calc(8px + var(--safe));display:flex;flex-direction:column;gap:7px}
-.dock-prog{display:flex;align-items:center;gap:10px}
-.stepprog{flex:1;height:8px;background:#e8dfcf;border-radius:99px;overflow:hidden}
+/* 控制台：最下方一列精簡小按鈕 */
+.dock{grid-column:2;position:sticky;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1.5px solid var(--line);padding:7px 12px calc(7px + var(--safe))}
+.dock-row{display:flex;gap:8px;align-items:center}
+.dock .play{flex:1;min-width:0;max-width:460px;margin:0 auto;background:var(--pink);color:#fff;font-size:17px;min-height:44px;padding:9px 16px;border-radius:99px;white-space:nowrap}
+.dock .ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-height:44px;padding:8px 14px;font-size:14.5px;white-space:nowrap;border-radius:99px}
+.rate{display:flex;align-items:center;white-space:nowrap}
+.rate select{min-height:44px;border-radius:99px;border:1.5px solid var(--line);font-size:14.5px;padding:0 9px;background:#fff;font-family:inherit}
+.dock .ghost.on{background:var(--yellow);border-color:var(--yellow);color:#4a3800}
+.dock-prog{flex:0 1 150px;display:flex;align-items:center;gap:8px;min-width:70px}
+.stepprog{flex:1;height:7px;background:#e3eaf2;border-radius:99px;overflow:hidden}
 .stepprog i{display:block;height:100%;background:var(--green);transition:width .3s}
-.dock-row{display:flex;gap:8px;align-items:stretch}
-.dock .play{flex:1;min-width:0;background:var(--pink);color:#fff;font-size:19px;min-height:50px;padding:12px 16px;border-radius:99px;white-space:nowrap}
-.dock .ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);min-height:50px;padding:9px 16px;font-size:15.5px;white-space:nowrap;border-radius:99px}
-.rate{display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--muted);white-space:nowrap}
-.rate select{min-height:50px;border-radius:99px;border:1.5px solid var(--line);font-size:15.5px;padding:0 10px;background:#fff;font-family:inherit}
-.dock-row.sub button{flex:1;min-width:0;min-height:44px;font-size:16.5px;padding:9px 8px;white-space:nowrap;border-radius:99px}
-#prevUnit,#nextUnit{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
-#doneBtn{background:var(--green);color:#fff}
-#againBtn{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 
-@media (max-width:640px){
-  .app{height:auto;min-height:100dvh}
-  .mobile-only{display:inline-flex;align-items:center;justify-content:center}
-  .done-m{background:var(--green);color:#fff;border-radius:99px;min-height:40px;padding:8px 16px;font-size:15px;white-space:nowrap}
-  .side{padding:9px 12px 7px}
-  .side .kicker{display:none}
-  .side h1{font-size:19px}
-  .stars{display:none}
+/* 手機：上方精簡單元列，中央習作佔大部分，底部精簡控制 */
+@media (max-width:767px){
+  .app{display:flex;flex-direction:column;height:100dvh}
+  .app.write-mode{height:auto;min-height:100dvh}
+  .side{flex:0 0 auto;padding:5px 8px;gap:0;border-radius:0}
+  .app.write-mode .side{position:static;height:auto}
+  .side .head,.side .kicker,.side .sub,.stars,.side-foot{display:none}
+  .units{flex:none;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:1px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .units::-webkit-scrollbar{display:none}
+  .unit{width:auto;max-width:210px;min-height:36px;padding:5px 10px;border-radius:99px;scroll-snap-align:start}
+  .unit .no{flex-basis:23px;height:23px;font-size:12px}
+  .unit .tt{font-size:14.5px;white-space:nowrap}
+  .unit .zy{display:none}
+  .main{flex:1;padding:4px 4px 4px;gap:4px}
+  .app.write-mode .main{flex:none}
+  .topbar{top:13px;left:13px;right:13px;gap:5px}
+  .topbar h2{display:none}
+  .topbar .tool{white-space:nowrap}
   .topbar .pg{display:none}
-  .topbar h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px}
-  .topbar .spacer{display:none}
-  .cap-head{gap:7px;flex-wrap:nowrap}
-  .caption .who{padding:3px 9px;font-size:12.5px;white-space:nowrap}
-  .caption .tool{min-height:36px;min-width:34px;padding:5px 9px;font-size:13.5px;white-space:nowrap}
-  .done-m{padding:8px 13px;font-size:14.5px}
-  .board{flex:none}
-  .stage{height:46dvh;min-height:320px}
-  .app.write-mode .stage{height:auto}
-  .pager .dots{display:none}
-  .dock-row.sub{display:none}
-  .side .sub{display:none}
-  .stars{display:none}
-  .unit{min-height:42px;padding:6px 11px}
-  .unit .tt{font-size:14.5px}
-  .main{padding:8px 8px 10px;gap:8px}
-  .board{padding:7px;border-radius:15px}
-  .caption{padding:10px 15px 12px}
-  #capText{font-size:24px;line-height:1.55}
-  .pager button{width:104px;min-height:38px}
-  .pager{font-size:13.5px}
-  .minimap{width:44px}
-  .tipbox{left:8px;bottom:8px;font-size:16px;padding:8px 11px}
+  .topbar .tool{min-width:36px;min-height:36px;padding:5px 9px;font-size:13.5px}
+  .mobile-only{display:inline-flex;align-items:center;justify-content:center}
+  .done-m{background:var(--green);color:#fff;border-radius:99px;min-height:36px;padding:6px 12px;font-size:14px;white-space:nowrap;box-shadow:0 2px 10px rgba(22,54,92,.18)}
+  .board{padding:5px;border-radius:14px}
+  .app.write-mode .board{flex:none;height:54dvh}
   .stage-hint{display:none}
-  .dock{padding-left:9px;padding-right:9px}
-  .dock .play,.dock .ghost,.rate select{min-height:48px}
-  .dock .ghost{padding:8px 10px;font-size:13.5px}
-  .dock .play{font-size:16.5px;padding:10px 8px}
-  .rate .rate-label{display:none}
-  .dock-row.sub button{min-height:44px;font-size:14.5px}
-  .topbar{gap:6px}
-  .topbar .tool{padding:6px 10px;min-width:40px;min-height:40px;font-size:14px}
-  .topbar .pg{padding:3px 10px;font-size:13.5px}
+  .minimap{width:40px;top:50px;right:8px}
+  .tipbox{left:8px;bottom:54px;font-size:15px;padding:8px 11px;max-width:76%}
+  .pager{bottom:8px;padding:3px 6px;font-size:12.5px}
+  .pager button{min-height:32px;padding:4px 8px;font-size:13px}
+  .caption{gap:8px;padding:6px 12px;border-radius:12px}
+  .cap-side{display:none}
+  .caption .who{display:none}
+  #capText{font-size:16px;line-height:1.38}
+  .caption .msg{display:none}
+  .caption .tool{min-height:32px;padding:4px 9px;font-size:12.5px}
+  .dock{padding:4px 6px calc(4px + var(--safe))}
+  .dock-row{gap:4px}
+  .dock .play{font-size:15px;min-height:40px;padding:8px 4px}
+  .dock .ghost{min-height:40px;padding:7px 6px;font-size:12px}
+  .dock #againBtnM{display:none}
+  .rate select{min-height:40px;font-size:12px;padding:0 3px;max-width:58px}
+  .dock-prog{display:none}
   .write{padding:14px}
 }
 </style>
@@ -178,14 +177,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="app" id="app">
   <header class="side">
     <div class="head">
-      <div class="head-text">
-        <div class="kicker">南一國語四上・第二課</div>
-        <h1>婷婷老師教以晴寫習作：<span class="nowrap">奶奶的排骨粥</span></h1>
-        <div class="sub">習作第10–17頁・先看原頁，再一步一步寫</div>
-      </div>
-      <div class="stars"><span id="starText">⭐ 0 / 11 單元完成</span><div class="bar"><i id="starBar" style="width:0%"></i></div></div>
+      <div class="kicker">南一國語四上・第二課</div>
+      <h1>婷婷老師教以晴寫習作：奶奶的排骨粥</h1>
+      <div class="sub">習作第10–17頁・先看原頁，再一步一步寫</div>
     </div>
+    <div class="stars"><span id="starText">⭐ 0 / 11 單元完成</span><div class="bar"><i id="starBar" style="width:0%"></i></div></div>
     <nav class="units" id="units" aria-label="課程地圖"></nav>
+    <div class="side-foot">
+      <button id="prevUnit">◀ 上一題</button>
+      <button id="nextUnit">下一題 ▶</button>
+      <button id="doneBtn">✅ 我會了</button>
+      <button id="againBtn">🔁 再聽一次</button>
+    </div>
   </header>
 
   <main class="main">
@@ -193,6 +196,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <h2 id="unitTitle"></h2>
       <span class="pg" id="unitPage"></span>
       <span class="spacer"></span>
+      <button class="tool" id="wholeBtn" aria-pressed="false">看整頁</button>
+      <button class="tool" id="zoomOut" aria-label="縮小">－</button>
+      <button class="tool" id="zoomIn" aria-label="放大">＋</button>
       <button class="mobile-only done-m" id="doneBtnM">✅ 我會了</button>
     </div>
 
@@ -205,27 +211,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
         <div class="stage-hint">拖曳可以移動畫面・點兩下看整頁</div>
         <div class="tipbox" id="tipBox" hidden></div>
         <div class="minimap" aria-hidden="true"><img id="miniImg" alt=""><i id="miniRect"></i></div>
-      </div>
-      <div class="pager">
-        <button id="prevPage">◀ 上一頁</button>
-        <span id="pageLabel"></span>
-        <span class="dots" id="pageDots"></span>
-        <button id="nextPage">下一頁 ▶</button>
+        <div class="pager">
+          <button id="prevPage">◀ 上一頁</button>
+          <span id="pageLabel"></span>
+          <span class="dots" id="pageDots"></span>
+          <button id="nextPage">下一頁 ▶</button>
+        </div>
       </div>
     </div>
 
     <div class="caption" id="caption">
-      <div class="cap-head">
-        <span class="who">婷婷老師</span>
-        <span class="msg" id="doneMsg"></span>
-        <span class="spacer"></span>
-        <button class="tool" id="wholeBtn" aria-pressed="false">看整頁</button>
-        <button class="tool" id="zoomOut" aria-label="縮小">－</button>
-        <button class="tool" id="zoomIn" aria-label="放大">＋</button>
-        <button class="tool on" id="capToggle">字幕開</button>
-        <button class="tool mobile-only" id="againBtnM" aria-label="再聽一次">🔁</button>
-      </div>
+      <span class="who">婷婷老師</span>
       <div id="capText"></div>
+      <div class="cap-side">
+        <span class="stepnum" id="stepNum"></span>
+        <span class="msg" id="doneMsg"></span>
+      </div>
     </div>
 
     <section class="write" id="writeBox">
@@ -242,24 +243,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   </main>
 
   <div class="dock" id="dock">
-    <div class="dock-prog"><div class="stepprog"><i id="stepBar"></i></div><span class="stepnum" id="stepNum"></span></div>
     <div class="dock-row">
       <button class="ghost" id="prevStep">⏮ 上一句</button>
       <button class="play" id="playBtn">▶ 播放講解</button>
       <button class="ghost" id="nextStep">下一句 ⏭</button>
-      <label class="rate"><span class="rate-label">速度</span>
+      <label class="rate">
         <select id="rateSel" aria-label="播放速度">
           <option value="0.75">慢一點</option>
           <option value="0.9" selected>正常</option>
           <option value="1.05">快一點</option>
         </select>
       </label>
-    </div>
-    <div class="dock-row sub">
-      <button id="prevUnit">◀ 上一題</button>
-      <button id="doneBtn">✅ 我會了</button>
-      <button id="againBtn">🔁 再聽一次</button>
-      <button id="nextUnit">下一題 ▶</button>
+      <button class="ghost on" id="capToggle">字幕開</button>
+      <button class="ghost mobile-only" id="againBtnM" aria-label="再聽一次">🔁</button>
+      <div class="dock-prog"><div class="stepprog"><i id="stepBar"></i></div></div>
     </div>
   </div>
 </div>
@@ -425,10 +422,16 @@ function renderUnits(){
 function centerUnitChip(smooth){
   var box = $("units"), el = box.querySelector(".unit.cur");
   if(!el) return;
-  var left = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(smooth && !reduce && box.scrollTo) box.scrollTo({left:left, behavior:"smooth"});
-  else box.scrollLeft = left;
+  if(box.scrollHeight > box.clientHeight + 4){
+    var top = el.offsetTop - (box.clientHeight - el.offsetHeight) / 2;
+    if(smooth && !reduce && box.scrollTo) box.scrollTo({top:top, behavior:"smooth"});
+    else box.scrollTop = top;
+  }else{
+    var left = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+    if(smooth && !reduce && box.scrollTo) box.scrollTo({left:left, behavior:"smooth"});
+    else box.scrollLeft = left;
+  }
 }
 
 /* 把聚焦區塊放大填滿舞台：平移＋縮放整頁，標註跟著一起放大 */
@@ -510,7 +513,7 @@ function renderPage(newStep){
   tipBox.hidden = !tip;
   if(tip) tipBox.textContent = "💡 " + tip;
   $("capText").textContent = st.say;
-  $("caption").style.display = state.cap ? "block" : "none";
+  $("caption").style.display = state.cap ? "" : "none";
   $("capToggle").textContent = state.cap ? "字幕開" : "字幕關";
   $("capToggle").classList.toggle("on", state.cap);
   $("stepNum").textContent = "第 " + (step+1) + " / " + u.steps.length + " 句";
