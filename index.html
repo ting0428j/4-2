@@ -554,13 +554,41 @@ function renderPage(newStep){
   }
 }
 
+function getTaiwanVoice(){
+  var voices = speechSynthesis.getVoices();
+  var tw = voices.filter(function(v){
+    return v.lang && /^zh-(TW|Hant-TW)$/i.test(v.lang.replace("_","-"));
+  });
+  if(!tw.length) return null;
+
+  // 優先選擇較自然的神經網路語音，避免只拿到清單中的第一個機械式語音。
+  var preferred = [
+    /Microsoft HsiaoChen Online.*Natural/i,
+    /Microsoft HsiaoChen.*Natural/i,
+    /Microsoft YunJhe Online.*Natural/i,
+    /Google 國語（臺灣）/i,
+    /Google 國語.*臺灣/i,
+    /Microsoft HsiaoChen/i,
+    /Google.*(國語|Taiwan)/i
+  ];
+  for(var p=0;p<preferred.length;p++){
+    for(var i=0;i<tw.length;i++){
+      if(preferred[p].test(tw[i].name)) return tw[i];
+    }
+  }
+  // 找不到指定自然語音時，才退回系統提供的台灣中文語音。
+  return tw.find(function(v){ return v.default; }) || tw[0];
+}
 function speak(text, onend){
   stopSpeak();
   if(!("speechSynthesis" in window)){ if(onend) setTimeout(onend, 2600); return; }
   utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "zh-TW"; utterance.rate = state.rate;
-  var voices = speechSynthesis.getVoices();
-  for(var i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.replace("_","-").indexOf("zh-TW")===0){ utterance.voice = voices[i]; break; } }
+  utterance.lang = "zh-TW";
+  utterance.rate = state.rate;
+  utterance.pitch = 1.02;
+  utterance.volume = 1;
+  var voice = getTaiwanVoice();
+  if(voice) utterance.voice = voice;
   utterance.onend = function(){ if(playing && onend) onend(); };
   utterance.onerror = function(){ if(playing && onend) onend(); };
   speechSynthesis.speak(utterance);
